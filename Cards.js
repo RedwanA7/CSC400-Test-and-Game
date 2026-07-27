@@ -506,4 +506,455 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     updateAssessmentSection();
+
+    document.addEventListener("DOMContentLoaded", () => {
+    const preTestButton = document.getElementById("preTestButton");
+    const postTestButton = document.getElementById("postTestButton");
+    const assessmentStatus = document.getElementById("assessmentStatus");
+
+    const quizModal = document.getElementById("quizModal");
+    const closeQuizButton = document.getElementById("closeQuizButton");
+    const questionProgress = document.getElementById("questionProgress");
+    const quizTitle = document.getElementById("quizTitle");
+    const questionText = document.getElementById("questionText");
+    const answerChoices = document.getElementById("answerChoices");
+    const quizMessage = document.getElementById("quizMessage");
+    const nextQuestionButton = document.getElementById("nextQuestionButton");
+
+    // Stop here on pages that do not contain the assessment.
+    if (
+        !preTestButton ||
+        !postTestButton ||
+        !quizModal ||
+        !questionText ||
+        !answerChoices
+    ) {
+        return;
+    }
+
+    const questions = {
+        pre: [
+            {
+                question: "What does volume measure?",
+                choices: [
+                    "The amount of space inside a 3D object",
+                    "The distance around a shape",
+                    "The amount of space inside a 2D shape",
+                    "The height of a shape"
+                ],
+                answer: 0
+            },
+            {
+                question: "What does area measure?",
+                choices: [
+                    "The amount of space inside a 2D shape",
+                    "The amount of space inside a 3D object",
+                    "The length around a shape",
+                    "The number of faces on a shape"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which formula finds the volume of a rectangular prism?",
+                choices: [
+                    "Length + width + height",
+                    "Length × width × height",
+                    "Length × width",
+                    "Width × height"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which shape has 6 square faces?",
+                choices: [
+                    "Cube",
+                    "Cylinder",
+                    "Cone",
+                    "Sphere"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which shape has no edges and no vertices?",
+                choices: [
+                    "Cube",
+                    "Cone",
+                    "Sphere",
+                    "Cylinder"
+                ],
+                answer: 2
+            },
+            {
+                question: "A rectangular prism is 4 cm long, 3 cm wide, and 2 cm high. What is its volume?",
+                choices: [
+                    "24 cm³",
+                    "12 cm³",
+                    "9 cm³",
+                    "18 cm³"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which shape can roll smoothly in every direction?",
+                choices: [
+                    "Cube",
+                    "Sphere",
+                    "Rectangular prism",
+                    "Pyramid"
+                ],
+                answer: 1
+            },
+            {
+                question: "How many vertices does a cube have?",
+                choices: [
+                    "6",
+                    "8",
+                    "10",
+                    "12"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which shape is most like a soup can?",
+                choices: [
+                    "Cube",
+                    "Cylinder",
+                    "Cone",
+                    "Sphere"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which unit is used to measure volume?",
+                choices: [
+                    "cm",
+                    "cm²",
+                    "cm³",
+                    "degrees"
+                ],
+                answer: 2
+            }
+        ],
+
+        post: [
+            {
+                question: "A rectangular prism is 6 cm long, 4 cm wide, and 5 cm high. What is its volume?",
+                choices: [
+                    "120 cm³",
+                    "30 cm³",
+                    "24 cm³",
+                    "15 cm³"
+                ],
+                answer: 0
+            },
+            {
+                question: "A cube has side lengths of 5 cm. What is its volume?",
+                choices: [
+                    "25 cm³",
+                    "75 cm³",
+                    "100 cm³",
+                    "125 cm³"
+                ],
+                answer: 3
+            },
+            {
+                question: "Which unit should be used to measure the area of a rectangle?",
+                choices: [
+                    "cm",
+                    "cm²",
+                    "cm³",
+                    "liters"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which formula correctly finds the volume of a rectangular prism?",
+                choices: [
+                    "Length × width × height",
+                    "Length + width + height",
+                    "Length × width",
+                    "Width × height"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which shape has one curved surface and two circular faces?",
+                choices: [
+                    "Cone",
+                    "Cylinder",
+                    "Cube",
+                    "Sphere"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which shape has exactly one vertex?",
+                choices: [
+                    "Sphere",
+                    "Cube",
+                    "Cone",
+                    "Cylinder"
+                ],
+                answer: 2
+            },
+            {
+                question: "A storage box measures 10 cm by 3 cm by 2 cm. What is its volume?",
+                choices: [
+                    "30 cm³",
+                    "60 cm³",
+                    "15 cm³",
+                    "120 cm³"
+                ],
+                answer: 1
+            },
+            {
+                question: "Prism A has a volume of 48 cubic units. Prism B has a volume of 64 cubic units. Which prism has the greater volume?",
+                choices: [
+                    "Prism A",
+                    "Prism B",
+                    "They have the same volume",
+                    "There is not enough information"
+                ],
+                answer: 1
+            },
+            {
+                question: "What happens to the volume if the height of a rectangular prism doubles while its length and width stay the same?",
+                choices: [
+                    "The volume is cut in half",
+                    "The volume stays the same",
+                    "The volume doubles",
+                    "The volume increases by one unit"
+                ],
+                answer: 2
+            },
+            {
+                question: "A rectangular prism has a volume of 60 cubic units. Its length is 5 units and its width is 4 units. What is its height?",
+                choices: [
+                    "2 units",
+                    "3 units",
+                    "4 units",
+                    "5 units"
+                ],
+                answer: 1
+            }
+        ]
+    };
+
+    let currentTest = "";
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let selectedAnswer = null;
+    let score = 0;
+
+    const storagePrefix = "grade56_";
+
+    function updateAssessmentSection() {
+        const preCompleted =
+            localStorage.getItem(`${storagePrefix}preCompleted`) === "true";
+
+        const learningCompleted =
+            localStorage.getItem(`${storagePrefix}learningCompleted`) === "true";
+
+        const postCompleted =
+            localStorage.getItem(`${storagePrefix}postCompleted`) === "true";
+
+        if (preCompleted) {
+            preTestButton.textContent = "✅ Pre-Test Completed";
+        }
+
+        if (learningCompleted) {
+            postTestButton.disabled = false;
+            postTestButton.textContent = postCompleted
+                ? "✅ Post-Test Completed"
+                : "📊 Start Post-Test";
+        } else {
+            postTestButton.disabled = true;
+            postTestButton.textContent = "🔒 Post-Test Locked";
+        }
+
+        if (!preCompleted) {
+            assessmentStatus.textContent =
+                "Complete the pre-test before starting.";
+        } else if (!learningCompleted) {
+            assessmentStatus.textContent =
+                "Pre-test completed. Continue with the lessons and AR activities.";
+        } else if (!postCompleted) {
+            assessmentStatus.textContent =
+                "Learning activities completed. You may now take the post-test.";
+        } else {
+            assessmentStatus.textContent =
+                "You completed both assessments.";
+        }
+    }
+
+    function startTest(testType) {
+        currentTest = testType;
+        currentQuestions = questions[testType];
+        currentQuestionIndex = 0;
+        selectedAnswer = null;
+        score = 0;
+
+        quizTitle.textContent =
+            testType === "pre" ? "Pre-Test" : "Post-Test";
+
+        quizModal.classList.remove("hidden");
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const currentQuestion = currentQuestions[currentQuestionIndex];
+
+        selectedAnswer = null;
+        nextQuestionButton.disabled = true;
+        quizMessage.textContent = "";
+
+        questionProgress.textContent =
+            `Question ${currentQuestionIndex + 1} of ${currentQuestions.length}`;
+
+        questionText.textContent = currentQuestion.question;
+        answerChoices.innerHTML = "";
+
+        currentQuestion.choices.forEach((choice, index) => {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "answer-choice";
+            button.textContent = choice;
+
+            button.addEventListener("click", () => {
+                document
+                    .querySelectorAll(".answer-choice")
+                    .forEach((answerButton) => {
+                        answerButton.classList.remove("selected");
+                    });
+
+                button.classList.add("selected");
+                selectedAnswer = index;
+                nextQuestionButton.disabled = false;
+            });
+
+            answerChoices.appendChild(button);
+        });
+
+        nextQuestionButton.textContent =
+            currentQuestionIndex === currentQuestions.length - 1
+                ? "Submit Test"
+                : "Next";
+    }
+
+    function goToNextQuestion() {
+        if (selectedAnswer === null) {
+            return;
+        }
+
+        const currentQuestion = currentQuestions[currentQuestionIndex];
+
+        if (selectedAnswer === currentQuestion.answer) {
+            score++;
+        }
+
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < currentQuestions.length) {
+            showQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        const scoreKey =
+            currentTest === "pre" ? "preScore" : "postScore";
+
+        const completedKey =
+            currentTest === "pre" ? "preCompleted" : "postCompleted";
+
+        localStorage.setItem(
+            `${storagePrefix}${scoreKey}`,
+            score.toString()
+        );
+
+        localStorage.setItem(
+            `${storagePrefix}${completedKey}`,
+            "true"
+        );
+
+        questionProgress.textContent = "Assessment complete";
+        questionText.textContent =
+            `You scored ${score} out of ${currentQuestions.length}.`;
+
+        answerChoices.innerHTML = "";
+
+        if (currentTest === "pre") {
+            quizMessage.textContent =
+                "Your pre-test is complete. Continue with the lessons and AR activities.";
+        } else {
+            const preScore = Number(
+                localStorage.getItem(`${storagePrefix}preScore`) || 0
+            );
+
+            const difference = score - preScore;
+
+            quizMessage.textContent =
+                difference > 0
+                    ? `Your score improved by ${difference} point${difference === 1 ? "" : "s"}.`
+                    : "Your post-test is complete.";
+        }
+
+        nextQuestionButton.textContent = "Close";
+        nextQuestionButton.disabled = false;
+
+        nextQuestionButton.onclick = closeQuiz;
+
+        updateAssessmentSection();
+    }
+
+    function closeQuiz() {
+        quizModal.classList.add("hidden");
+
+        nextQuestionButton.onclick = goToNextQuestion;
+    }
+
+    preTestButton.addEventListener("click", () => {
+        startTest("pre");
+    });
+
+    postTestButton.addEventListener("click", () => {
+        if (!postTestButton.disabled) {
+            startTest("post");
+        }
+    });
+
+    closeQuizButton.addEventListener("click", closeQuiz);
+
+    nextQuestionButton.addEventListener(
+        "click",
+        goToNextQuestion
+    );
+
+    // Call this after students complete the lessons and AR activities.
+    window.markLearningComplete = function () {
+        localStorage.setItem(
+            `${storagePrefix}learningCompleted`,
+            "true"
+        );
+
+        updateAssessmentSection();
+    };
+
+    // Use this in the browser console when you need to restart testing.
+    window.resetGrade56Assessment = function () {
+        localStorage.removeItem(`${storagePrefix}preCompleted`);
+        localStorage.removeItem(`${storagePrefix}preScore`);
+        localStorage.removeItem(`${storagePrefix}learningCompleted`);
+        localStorage.removeItem(`${storagePrefix}postCompleted`);
+        localStorage.removeItem(`${storagePrefix}postScore`);
+
+        updateAssessmentSection();
+
+        console.log("Grades 5-6 assessment progress was reset.");
+    };
+
+    updateAssessmentSection();
+});
 });
