@@ -847,5 +847,32 @@ body.ar-body canvas.a-canvas {
         padding: 13px;
     }
 }
+/* Read-question button */
 
+.quiz-card {
+    position: relative;
+    padding-top: 75px;
+}
+
+.read-question-button {
+    position: absolute;
+    top: 16px;
+    right: 58px;
+    width: auto;
+    margin: 0;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 12px;
+    background: #fff8dc;
+    color: #8a6d00;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+.read-question-button:active {
+    transform: translateY(2px);
+}
 }

@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cone Lesson - Shape Explorer</title>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 18px 14px;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(255, 255, 255, 0.35),
+                    transparent 34%
+                ),
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #38bdf8
+                );
+            color: #0f172a;
+        }
+
+        .lesson-page {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .lesson-card {
+            overflow: hidden;
+            background: white;
+            border-radius: 26px;
+            box-shadow:
+                0 20px 50px rgba(15, 23, 42, 0.28);
+        }
+
+        .lesson-header {
+            padding: 24px 18px;
+            text-align: center;
+            background:
+                linear-gradient(
+                    135deg,
+                    #fde68a,
+                    #fbbf24
+                );
+        }
+
+        .lesson-header h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .lesson-header p {
+            margin: 10px auto 0;
+            max-width: 520px;
+            font-size: 18px;
+            line-height: 1.45;
+        }
+
+        .viewer-area {
+            position: relative;
+            width: 100%;
+            height: 370px;
+            background:
+                linear-gradient(
+                    180deg,
+                    #eff6ff,
+                    #dbeafe
+                );
+        }
+
+        #coneViewer {
+            width: 100%;
+            height: 100%;
+        }
+
+        .viewer-hint {
+            position: absolute;
+            left: 50%;
+            bottom: 12px;
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: 90%;
+            margin: 0;
+            padding: 8px 13px;
+            color: white;
+            background: rgba(15, 23, 42, 0.72);
+            border-radius: 999px;
+            font-size: 14px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .part-label {
+            position: absolute;
+            display: none;
+            padding: 7px 11px;
+            border: 2px solid #2563eb;
+            border-radius: 12px;
+            background: white;
+            color: #1d4ed8;
+            font-size: 15px;
+            font-weight: 800;
+            box-shadow:
+                0 5px 14px rgba(15, 23, 42, 0.18);
+            pointer-events: none;
+        }
+
+        .part-label.visible {
+            display: block;
+            animation: labelBounce 0.45s ease;
+        }
+
+        .tip-label {
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .side-label {
+            top: 48%;
+            right: 20px;
+        }
+
+        .base-label {
+            bottom: 52px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes labelBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            70% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .control-button {
+            min-height: 58px;
+            padding: 12px;
+            border: none;
+            border-radius: 16px;
+            background: #2563eb;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #1e40af;
+            transition:
+                transform 0.16s ease,
+                box-shadow 0.16s ease;
+        }
+
+        .control-button.yellow {
+            background: #fbbf24;
+            color: #78350f;
+            box-shadow: 0 5px 0 #d97706;
+        }
+
+        .control-button.green {
+            background: #22c55e;
+            color: white;
+            box-shadow: 0 5px 0 #15803d;
+        }
+
+        .control-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .control-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #1e40af;
+        }
+
+        .lesson-content {
+            padding: 24px 20px 30px;
+        }
+
+        .fact-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .fact-card {
+            padding: 18px 12px;
+            border: 2px solid #dbeafe;
+            border-radius: 18px;
+            background: #eff6ff;
+            text-align: center;
+        }
+
+        .fact-icon {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 30px;
+        }
+
+        .fact-card strong {
+            display: block;
+            color: #1d4ed8;
+            font-size: 19px;
+        }
+
+        .lesson-box {
+            margin-top: 18px;
+            padding: 20px;
+            border-radius: 20px;
+            background: #f8fafc;
+        }
+
+        .lesson-box h2 {
+            margin: 0 0 10px;
+            color: #1d4ed8;
+            font-size: 24px;
+        }
+
+        .lesson-box p {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.55;
+        }
+
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .example-card {
+            padding: 15px 10px;
+            border-radius: 16px;
+            background: #fef3c7;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .example-card span {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 34px;
+        }
+
+        .challenge {
+            margin-top: 22px;
+            padding: 22px;
+            border-radius: 22px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #ede9fe,
+                    #dbeafe
+                );
+            text-align: center;
+        }
+
+        .challenge h2 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .challenge p {
+            margin: 0 0 16px;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px;
+        }
+
+        .answer-button {
+            min-height: 58px;
+            padding: 13px;
+            border: 2px solid #c7d2fe;
+            border-radius: 15px;
+            background: white;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition:
+                transform 0.15s ease,
+                background 0.15s ease;
+        }
+
+        .answer-button:hover {
+            transform: scale(1.03);
+        }
+
+        .answer-button.correct {
+            border-color: #22c55e;
+            background: #dcfce7;
+            color: #166534;
+            animation: correctBounce 0.5s ease;
+        }
+
+        .answer-button.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+            color: #991b1b;
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes correctBounce {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        #feedback {
+            min-height: 30px;
+            margin: 16px 0 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .celebration {
+            display: none;
+            margin-top: 16px;
+            font-size: 26px;
+            font-weight: 800;
+            color: #166534;
+            animation: celebrationPop 0.6s ease;
+        }
+
+        .celebration.visible {
+            display: block;
+        }
+
+        @keyframes celebrationPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            70% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 620px) {
+            body {
+                padding: 10px;
+            }
+
+            .lesson-header h1 {
+                font-size: 30px;
+            }
+
+            .lesson-header p {
+                font-size: 16px;
+            }
+
+            .viewer-area {
+                height: 320px;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+
+            .fact-list {
+                grid-template-columns: 1fr;
+            }
+
+            .examples {
+                grid-template-columns: 1fr;
+            }
+
+            .answer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-box p {
+                font-size: 17px;
+            }
+
+            .side-label {
+                right: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="lesson-page">
+        <a class="back-link" href="K4.html">
+            ← Back to Shapes
+        </a>
+
+        <article class="lesson-card">
+            <header class="lesson-header">
+                <h1>👋 Meet the Cone!</h1>
+
+                <p>
+                    Spin the cone, listen to the lesson,
+                    and learn its parts.
+                </p>
+            </header>
+
+            <section class="viewer-area">
+                <div id="coneViewer"></div>
+
+                <span
+                    id="tipLabel"
+                    class="part-label tip-label"
+                >
+                    ⭐ Point
+                </span>
+
+                <span
+                    id="sideLabel"
+                    class="part-label side-label"
+                >
+                    🌈 Curved Side
+                </span>
+
+                <span
+                    id="baseLabel"
+                    class="part-label base-label"
+                >
+                    ⭕ Round Bottom
+                </span>
+
+                <p class="viewer-hint">
+                    Drag the cone to turn it
+                </p>
+            </section>
+
+            <div class="controls">
+                <button
+                    id="partsButton"
+                    class="control-button"
+                    type="button"
+                >
+                    🏷️ Show the Parts
+                </button>
+
+                <button
+                    id="spinButton"
+                    class="control-button green"
+                    type="button"
+                >
+                    🔄 Spin the Shape
+                </button>
+
+                <button
+                    id="readButton"
+                    class="control-button yellow"
+                    type="button"
+                >
+                    🔊 Read to Me
+                </button>
+            </div>
+
+            <div class="lesson-content">
+                <section class="fact-list">
+                    <div class="fact-card">
+                        <span class="fact-icon">⭕</span>
+                        <strong>1 Round Bottom</strong>
+                    </div>
+
+                    <div class="fact-card">
+                        <span class="fact-icon">🌈</span>
+                        <strong>1 Curved Side</strong>
+                    </div>
+
+                    <div class="fact-card">
+                        <span class="fact-icon">⭐</span>
+                        <strong>1 Point</strong>
+                    </div>
+                </section>
+
+                <section class="lesson-box">
+                    <h2>What is a cone?</h2>
+
+                    <p>
+                        A cone has one round bottom,
+                        one curved side, and one point
+                        at the top.
+                    </p>
+                </section>
+
+                <section class="lesson-box">
+                    <h2>Where can we find cones?</h2>
+
+                    <div class="examples">
+                        <div class="example-card">
+                            <span>🍦</span>
+                            Ice Cream Cone
+                        </div>
+
+                        <div class="example-card">
+                            <span>🚧</span>
+                            Traffic Cone
+                        </div>
+
+                        <div class="example-card">
+                            <span>🎉</span>
+                            Party Hat
+                        </div>
+                    </div>
+                </section>
+
+                <section class="challenge">
+                    <h2>⭐ Quick Question</h2>
+
+                    <p>
+                        How many points does a cone have?
+                    </p>
+
+                    <div class="answer-grid">
+                        <button
+                            class="answer-button"
+                            data-correct="true"
+                            type="button"
+                        >
+                            1 Point
+                        </button>
+
+                        <button
+                            class="answer-button"
+                            data-correct="false"
+                            type="button"
+                        >
+                            4 Points
+                        </button>
+
+                        <button
+                            class="answer-button"
+                            data-correct="false"
+                            type="button"
+                        >
+                            6 Points
+                        </button>
+                    </div>
+
+                    <p
+                        id="feedback"
+                        aria-live="polite"
+                    ></p>
+
+                    <div
+                        id="celebration"
+                        class="celebration"
+                    >
+                        🎉 Great Job! You earned a Shape Star! ⭐
+                    </div>
+                </section>
+            </div>
+        </article>
+    </main>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        import {
+            OrbitControls
+        } from 'three/addons/controls/OrbitControls.js';
+
+        const viewer =
+            document.getElementById('coneViewer');
+
+        const scene =
+            new THREE.Scene();
+
+        const camera =
+            new THREE.PerspectiveCamera(
+                45,
+                viewer.clientWidth / viewer.clientHeight,
+                0.1,
+                100
+            );
+
+        camera.position.set(0, 1, 5);
+
+        const renderer =
+            new THREE.WebGLRenderer({
+                antialias: true,
+                alpha: true
+            });
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio, 2)
+        );
+
+        renderer.setSize(
+            viewer.clientWidth,
+            viewer.clientHeight
+        );
+
+        viewer.appendChild(
+            renderer.domElement
+        );
+
+        const controls =
+            new OrbitControls(
+                camera,
+                renderer.domElement
+            );
+
+        controls.enableDamping = true;
+        controls.enablePan = false;
+        controls.minDistance = 3;
+        controls.maxDistance = 7;
+
+        const cone =
+            new THREE.Mesh(
+                new THREE.ConeGeometry(
+                    1.25,
+                    2.8,
+                    48
+                ),
+
+                new THREE.MeshStandardMaterial({
+                    color: 0xf59e0b,
+                    roughness: 0.35
+                })
+            );
+
+        scene.add(cone);
+
+        const floor =
+            new THREE.Mesh(
+                new THREE.CircleGeometry(
+                    1.6,
+                    48
+                ),
+
+                new THREE.MeshBasicMaterial({
+                    color: 0xbfdbfe,
+                    transparent: true,
+                    opacity: 0.4
+                })
+            );
+
+        floor.rotation.x =
+            -Math.PI / 2;
+
+        floor.position.y =
+            -1.45;
+
+        scene.add(floor);
+
+        scene.add(
+            new THREE.AmbientLight(
+                0xffffff,
+                1.9
+            )
+        );
+
+        const mainLight =
+            new THREE.DirectionalLight(
+                0xffffff,
+                3
+            );
+
+        mainLight.position.set(
+            4,
+            5,
+            5
+        );
+
+        scene.add(mainLight);
+
+        const sideLight =
+            new THREE.DirectionalLight(
+                0x60a5fa,
+                1.4
+            );
+
+        sideLight.position.set(
+            -4,
+            2,
+            3
+        );
+
+        scene.add(sideLight);
+
+        let autoSpin = false;
+
+        const partsButton =
+            document.getElementById(
+                'partsButton'
+            );
+
+        const spinButton =
+            document.getElementById(
+                'spinButton'
+            );
+
+        const readButton =
+            document.getElementById(
+                'readButton'
+            );
+
+        const labels = [
+            document.getElementById(
+                'tipLabel'
+            ),
+
+            document.getElementById(
+                'sideLabel'
+            ),
+
+            document.getElementById(
+                'baseLabel'
+            )
+        ];
+
+        partsButton.addEventListener(
+            'click',
+            () => {
+                const showParts =
+                    !labels[0].classList.contains(
+                        'visible'
+                    );
+
+                labels.forEach(label => {
+                    label.classList.toggle(
+                        'visible',
+                        showParts
+                    );
+                });
+
+                partsButton.textContent =
+                    showParts
+                        ? '🙈 Hide the Parts'
+                        : '🏷️ Show the Parts';
+            }
+        );
+
+        spinButton.addEventListener(
+            'click',
+            () => {
+                autoSpin = !autoSpin;
+
+                spinButton.textContent =
+                    autoSpin
+                        ? '⏸️ Stop Spinning'
+                        : '🔄 Spin the Shape';
+            }
+        );
+
+        readButton.addEventListener(
+            'click',
+            () => {
+                window.speechSynthesis.cancel();
+
+                const lessonText =
+                    'Meet the cone. ' +
+                    'A cone has one round bottom, ' +
+                    'one curved side, and one point ' +
+                    'at the top. You can find cone ' +
+                    'shapes in an ice cream cone, ' +
+                    'a traffic cone, and a party hat.';
+
+                const speech =
+                    new SpeechSynthesisUtterance(
+                        lessonText
+                    );
+
+                speech.lang = 'en-US';
+                speech.rate = 0.65;
+                speech.pitch = 1;
+
+                speech.onstart = () => {
+                    readButton.textContent =
+                        '🔈 Reading...';
+                };
+
+                speech.onend = () => {
+                    readButton.textContent =
+                        '🔊 Read to Me';
+                };
+
+                speech.onerror = () => {
+                    readButton.textContent =
+                        '🔊 Read to Me';
+                };
+
+                window.speechSynthesis.speak(
+                    speech
+                );
+            }
+        );
+
+        document
+            .querySelectorAll(
+                '.answer-button'
+            )
+            .forEach(button => {
+                button.addEventListener(
+                    'click',
+                    () => {
+                        const isCorrect =
+                            button.dataset.correct ===
+                            'true';
+
+                        document
+                            .querySelectorAll(
+                                '.answer-button'
+                            )
+                            .forEach(answer => {
+                                answer.classList.remove(
+                                    'correct',
+                                    'incorrect'
+                                );
+                            });
+
+                        button.classList.add(
+                            isCorrect
+                                ? 'correct'
+                                : 'incorrect'
+                        );
+
+                        const feedback =
+                            document.getElementById(
+                                'feedback'
+                            );
+
+                        const celebration =
+                            document.getElementById(
+                                'celebration'
+                            );
+
+                        if (isCorrect) {
+                            feedback.textContent =
+                                '✅ Correct! A cone has one point.';
+
+                            celebration.classList.add(
+                                'visible'
+                            );
+                        } else {
+                            feedback.textContent =
+                                '❌ Try again. Look at the top of the cone.';
+
+                            celebration.classList.remove(
+                                'visible'
+                            );
+                        }
+                    }
+                );
+            });
+
+        function resizeViewer() {
+            const width =
+                viewer.clientWidth;
+
+            const height =
+                viewer.clientHeight;
+
+            camera.aspect =
+                width / height;
+
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(
+                width,
+                height
+            );
+        }
+
+        window.addEventListener(
+            'resize',
+            resizeViewer
+        );
+
+        function animate() {
+            requestAnimationFrame(
+                animate
+            );
+
+            if (autoSpin) {
+                cone.rotation.y += 0.012;
+            }
+
+            controls.update();
+
+            renderer.render(
+                scene,
+                camera
+            );
+        }
+
+        animate();
+    </script>
+</body>
+</html>
