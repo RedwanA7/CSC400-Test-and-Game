@@ -19,6 +19,13 @@ function buildShapeCard(shape, grade) {
     card.className = 'shape-card';
     card.dataset.slug = shape.slug;
 
+    const lessonPage =
+    shape.slug === 'sphere'
+        ? 'SphereLesson.html'
+        : `Lesson.html?grade=${grade}&shape=${shape.slug}`;
+
+
+
     card.innerHTML = `
         <button class="shape-card-header" aria-expanded="false">
             <span
@@ -55,8 +62,30 @@ function buildShapeCard(shape, grade) {
                 shape.slug === 'cone' && grade === 'k4'
                     ? 'ConeLesson.html'
                     : shape.slug === 'cone' && grade === 'grade56'
-            ? 'ConeLesson56.html'
-            : `Lesson.html?grade=${grade}&shape=${shape.slug}`
+                    ? 'ConeLesson56.html'
+                    : shape.slug === 'sphere' && grade === 'k4'
+                    ? 'SphereLesson.html'
+                    : shape.slug === 'sphere' && grade === 'grade56'
+                    ? 'SphereLesson56.html'
+                    : shape.slug === 'cube' && grade === 'k4'
+                    ? 'CubeLesson.html'
+                    : shape.slug === 'cube' && grade === 'grade56'
+                    ? 'CubeLesson56.html'
+                    : shape.slug === 'cylinder' && grade === 'k4'
+                    ? 'CylinderLesson.html'
+                    : shape.slug === 'cylinder' && grade === 'grade56'
+                    ? 'CylinderLesson56.html'
+                    : shape.slug === 'pyramid' && grade === 'k4'
+                    ? 'PyramidLesson.html'
+                    : shape.slug === 'pyramid' && grade === 'grade56'
+                    ? 'PyramidLesson56.html'
+                    : shape.slug === 'prism' && grade === 'k4'
+                    ? 'TriangularPrismLesson.html'
+                    : shape.slug === 'prism' && grade === 'grade56'
+                    ? 'TriangularPrismLesson56.html'
+                    
+
+                    : `Lesson.html?grade=${grade}&shape=${shape.slug}`
             }"
         >
             📖 Start Lesson
