@@ -9,6 +9,7 @@
     >
 
     <title>Cube Lesson - Grades 5–6</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -470,14 +471,6 @@
             <div class="controls">
 
                 <button
-                    id="measurementsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    📐 Show Measurements
-                </button>
-
-                <button
                     id="spinButton"
                     class="control-button"
                     type="button"
@@ -525,7 +518,7 @@
                         </p>
 
                         <span class="formula">
-                            SA = 6s²
+                            SA = 6 * s²
                         </span>
                     </div>
 
@@ -538,7 +531,7 @@
                         </p>
 
                         <span class="formula">
-                            V = s³
+                            V = s³ <h6></h6>
                         </span>
                     </div>
 
@@ -586,34 +579,14 @@
 
                     <p>
                         Cube-shaped objects appear in games,
-                        storage, building, and mathematics.
+                        storage, building, and mathematics. Think of a pair of dice or a box!
                     </p>
-
-                    <div class="examples">
-
-                        <span class="example-chip">
-                            🎲 Dice
-                        </span>
-
-                        <span class="example-chip">
-                            🧊 Ice cube
-                        </span>
-
-                        <span class="example-chip">
-                            🧩 Puzzle cube
-                        </span>
-
-                        <span class="example-chip">
-                            📦 Cube-shaped box
-                        </span>
-
-                    </div>
 
                 </section>
 
                 <section class="challenge">
 
-                    <h2>Cube Challenge</h2>
+                    <h2>Quick Challenge</h2>
 
                     <div
                         class="challenge-question"
@@ -771,8 +744,7 @@
                     <h2>🏆 Excellent work!</h2>
 
                     <p>
-                        You completed the Grades 5–6 Cube Lesson
-                        and earned a Geometry Explorer Badge.
+                        You completed the cube lesson!
                     </p>
 
                     <a
@@ -949,10 +921,6 @@
 
         let autoSpin = false;
 
-        const measurementsButton =
-            document.getElementById(
-                'measurementsButton'
-            );
 
         const spinButton =
             document.getElementById(
@@ -983,28 +951,6 @@
             )
         ];
 
-        measurementsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
-
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
-
-                measurementsButton.textContent =
-                    shouldShow
-                        ? '📐 Hide Measurements'
-                        : '📐 Show Measurements';
-            }
-        );
-
         spinButton.addEventListener(
             'click',
             () => {
@@ -1017,57 +963,57 @@
             }
         );
 
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
+readButton.addEventListener(
+    'click',
+    () => {
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+            readButton.textContent = '🔊 Read Lesson';
+            readButton.classList.remove('reading');
+            return;
+        }
 
-                const lessonText =
-                    'A cube is a three dimensional shape with six equal square faces. ' +
-                    'It has twelve edges and eight vertices. ' +
-                    'Every edge has the same length. ' +
-                    'The surface area formula is six s squared. ' +
-                    'The volume formula is s cubed. ' +
-                    'To calculate volume, multiply the edge length by itself three times.';
+        const lessonText =
+            "Properties: A cube has 6 square faces, 12 edges, and 8 vertices. Edge Length: Every edge of a cube has the same length. We can represent that length using the letter s. Surface Area: The total area of all six square faces. SA = 6 * s². Volume: The amount of three-dimensional space inside the cube. V = s³. What is a cube? A cube is a three-dimensional shape with six equal square faces. Every edge has the same length. A cube has twelve edges and eight vertices. How do we calculate surface area? Each face of a cube is a square. The area of one face is s × s, or s². Because a cube has six faces, its total surface area is 6s². How do we calculate volume? To find the volume of a cube, multiply its length, width, and height. Since all three measurements are equal, the formula is s × s × s, or s³. Where are cubes used? Cube-shaped objects appear in games, storage, building, and mathematics. Think of a pair of dice or a box!";
 
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
 
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
 
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
+        speech.onstart = () => {
+            readButton.textContent =
+                '🔈 Reading...';
 
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
+            readButton.classList.add(
+                'reading'
+            );
+        };
 
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
+        const stopReadingAnimation = () => {
+            readButton.textContent =
+                '🔊 Read Lesson';
 
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
+            readButton.classList.remove(
+                'reading'
+            );
+        };
 
-                speech.onend =
-                    stopReadingAnimation;
+        speech.onend =
+            stopReadingAnimation;
 
-                speech.onerror =
-                    stopReadingAnimation;
+        speech.onerror =
+            stopReadingAnimation;
 
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
+        window.speechSynthesis.speak(
+            speech
         );
+    }
+);
 
         const completedQuestions =
             new Set();

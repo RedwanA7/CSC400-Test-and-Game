@@ -9,6 +9,7 @@
     >
 
     <title>Cube Lesson - Shape Explorer</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -442,14 +443,6 @@
 
             <div class="controls">
                 <button
-                    id="labelsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    🏷️ Show Labels
-                </button>
-
-                <button
                     id="spinButton"
                     class="control-button"
                     type="button"
@@ -507,26 +500,9 @@
                     <h2>Where do we see cubes?</h2>
 
                     <p>
-                        Cubes can be found in many everyday objects.
+                        Cubes can be found in many everyday objects, such as a pair of dice or a box!
                     </p>
 
-                    <div class="examples">
-                        <span class="example-chip">
-                            🎲 Dice
-                        </span>
-
-                        <span class="example-chip">
-                            🧊 Ice cube
-                        </span>
-
-                        <span class="example-chip">
-                            📦 Small cube box
-                        </span>
-
-                        <span class="example-chip">
-                            🧩 Puzzle cube
-                        </span>
-                    </div>
                 </section>
 
                 <section class="challenge">
@@ -573,8 +549,7 @@
                     <h2>🎉 Great job!</h2>
 
                     <p>
-                        You learned all about cubes and
-                        earned a Cube Star!
+                        You learned all about cubes!
                     </p>
 
                     <a
@@ -733,9 +708,6 @@
 
         let autoSpin = false;
 
-        const labelsButton =
-            document.getElementById('labelsButton');
-
         const spinButton =
             document.getElementById('spinButton');
 
@@ -751,27 +723,6 @@
             document.getElementById('cornerLabel')
         ];
 
-        labelsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
-
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
-
-                labelsButton.textContent =
-                    shouldShow
-                        ? '🏷️ Hide Labels'
-                        : '🏷️ Show Labels';
-            }
-        );
 
         spinButton.addEventListener(
             'click',
@@ -785,53 +736,66 @@
             }
         );
 
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
+readButton.addEventListener(
+    'click',
+    () => {
 
-                const lessonText =
-                    'A cube is a three dimensional shape. ' +
-                    'It has six equal square faces, twelve edges, ' +
-                    'and eight corners. Every face of a cube is ' +
-                    'the same size and shape. Examples include a die, ' +
-                    'an ice cube, a small cube shaped box, and a puzzle cube.';
+        // Stop reading if already speaking
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
 
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
+            readButton.textContent =
+                '🔊 Read Lesson';
 
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
+            readButton.classList.remove(
+                'reading'
+            );
 
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
+            return;
+        }
 
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
+        const lessonText =
+            "6 Flat Faces, 12 Edges, 8 Corners. What is a cube? A cube is a three-dimensional shape made of six equal square faces. It has twelve edges and eight corners. What makes a cube special? Every face of a cube is the same size and shape. All six faces are squares. Where do we see cubes? Cubes can be found in many everyday objects, such as a pair of dice or a box!"
+;
 
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
 
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
 
-                speech.onend = stopReadingAnimation;
-                speech.onerror = stopReadingAnimation;
+        speech.onstart = () => {
+            readButton.textContent =
+                '⏹️ Stop Reading';
 
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
+            readButton.classList.add(
+                'reading'
+            );
+        };
+
+        const stopReadingAnimation = () => {
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+        };
+
+        speech.onend =
+            stopReadingAnimation;
+
+        speech.onerror =
+            stopReadingAnimation;
+
+        window.speechSynthesis.speak(
+            speech
         );
+    }
+);
 
         document
             .querySelectorAll('.answer-button')

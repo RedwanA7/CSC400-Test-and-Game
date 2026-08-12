@@ -9,6 +9,7 @@
     >
 
     <title>Triangular Prism Lesson - Grades 5–6</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -432,9 +433,7 @@
                 <h1>Explore the Triangular Prism</h1>
 
                 <p>
-                    Rotate the prism and learn how its triangular
-                    base and length are used to calculate surface
-                    area and volume.
+                    Rotate the prism and learn all about its properties!
                 </p>
             </header>
 
@@ -472,14 +471,6 @@
             <div class="controls">
 
                 <button
-                    id="measurementsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    📐 Show Measurements
-                </button>
-
-                <button
                     id="spinButton"
                     class="control-button"
                     type="button"
@@ -514,39 +505,28 @@
                         <h3>Triangle Base Area</h3>
 
                         <p>
-                            Find the area of one triangular end
-                            using one-half times base times height.
+                            The triangular base is one of the ends of
+                            the prism, and its area is part of the total
+                            shape.
                         </p>
-
-                        <span class="formula">
-                            B = ½bh
-                        </span>
                     </div>
 
                     <div class="fact-card">
                         <h3>Volume</h3>
 
                         <p>
-                            Multiply the area of the triangular
-                            base by the prism's length.
+                            Volume tells us how much space is inside
+                            the triangular prism.
                         </p>
-
-                        <span class="formula">
-                            V = ½bhL
-                        </span>
                     </div>
 
                     <div class="fact-card">
                         <h3>Surface Area</h3>
 
                         <p>
-                            Add the two triangular bases and the
-                            three rectangular faces.
+                            Surface area is the total area covering the
+                            outside of the prism.
                         </p>
-
-                        <span class="formula">
-                            SA = 2B + PL
-                        </span>
                     </div>
 
                 </section>
@@ -584,10 +564,7 @@
                     <p>
                         A triangular prism has two triangular bases
                         and three rectangular faces. Add the area of
-                        both triangles and all three rectangles. The
-                        formula SA = 2B + PL uses B for the triangular
-                        base area, P for the triangle's perimeter, and
-                        L for the prism's length.
+                        both triangles and all three rectangles. 
                     </p>
 
                 </section>
@@ -601,185 +578,136 @@
                         packaging, engineering, and everyday objects.
                     </p>
 
-                    <div class="examples">
-
-                        <span class="example-chip">
-                            ⛺ Tent
-                        </span>
-
-                        <span class="example-chip">
-                            🏠 Roof
-                        </span>
-
-                        <span class="example-chip">
-                            🧀 Cheese wedge
-                        </span>
-
-                        <span class="example-chip">
-                            🍫 Chocolate package
-                        </span>
-
-                        <span class="example-chip">
-                            🔭 Optical prism
-                        </span>
-
-                    </div>
 
                 </section>
 
-                <section class="challenge">
+<section class="challenge">
 
-                    <h2>Triangular Prism Challenge</h2>
+    <h2>Quick Challenge</h2>
 
-                    <div
-                        class="challenge-question"
-                        data-question="1"
-                    >
-                        <p>
-                            <strong>
-                                1. Which formula calculates the
-                                volume of a triangular prism?
-                            </strong>
-                        </p>
+    <div
+        class="challenge-question"
+        data-question="1"
+    >
+        <p>
+            <strong>
+                1. How many triangle faces does a triangular prism have?
+            </strong>
+        </p>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            b + h + L
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="true"
+            type="button"
+        >
+            2
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="true"
-                            type="button"
-                        >
-                            ½bhL
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="false"
+            type="button"
+        >
+            1
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            bh
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="false"
+            type="button"
+        >
+            3
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            2B + PL
-                        </button>
+        <p
+            class="feedback"
+            aria-live="polite"
+        ></p>
+    </div>
 
-                        <p
-                            class="feedback"
-                            aria-live="polite"
-                        ></p>
-                    </div>
 
-                    <div
-                        class="challenge-question"
-                        data-question="2"
-                    >
-                        <p>
-                            <strong>
-                                2. A triangular base has a base of
-                                6 units and a height of 4 units.
-                                What is its area?
-                            </strong>
-                        </p>
+    <div
+        class="challenge-question"
+        data-question="2"
+    >
+        <p>
+            <strong>
+                2. How many rectangle faces does a triangular prism have?
+            </strong>
+        </p>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            10 square units
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="false"
+            type="button"
+        >
+            4
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="true"
-                            type="button"
-                        >
-                            12 square units
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="false"
+            type="button"
+        >
+            2
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            24 square units
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="true"
+            type="button"
+        >
+            3
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            48 square units
-                        </button>
+        <p
+            class="feedback"
+            aria-live="polite"
+        ></p>
+    </div>
 
-                        <p
-                            class="feedback"
-                            aria-live="polite"
-                        ></p>
-                    </div>
 
-                    <div
-                        class="challenge-question"
-                        data-question="3"
-                    >
-                        <p>
-                            <strong>
-                                3. The triangular base area is
-                                12 square units and the prism is
-                                5 units long. What is its volume?
-                            </strong>
-                        </p>
+    <div
+        class="challenge-question"
+        data-question="3"
+    >
+        <p>
+            <strong>
+                3. How many edges does a triangular prism have?
+            </strong>
+        </p>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            17 cubic units
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="false"
+            type="button"
+        >
+            12
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            30 cubic units
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="true"
+            type="button"
+        >
+            9
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="true"
-                            type="button"
-                        >
-                            60 cubic units
-                        </button>
+        <button
+            class="answer-button"
+            data-correct="false"
+            type="button"
+        >
+            6
+        </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            120 cubic units
-                        </button>
+        <p
+            class="feedback"
+            aria-live="polite"
+        ></p>
+    </div>
 
-                        <p
-                            class="feedback"
-                            aria-live="polite"
-                        ></p>
-                    </div>
-
+</section>
                 </section>
 
                 <section
@@ -789,9 +717,8 @@
                     <h2>🏆 Excellent work!</h2>
 
                     <p>
-                        You completed the Grades 5–6 Triangular
-                        Prism Lesson and earned a Geometry
-                        Explorer Badge.
+                        You completed the Triangular
+                        Prism Lesson!
                     </p>
 
                     <a
@@ -965,10 +892,6 @@
 
         let autoSpin = false;
 
-        const measurementsButton =
-            document.getElementById(
-                'measurementsButton'
-            );
 
         const spinButton =
             document.getElementById(
@@ -999,27 +922,6 @@
             )
         ];
 
-        measurementsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
-
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
-
-                measurementsButton.textContent =
-                    shouldShow
-                        ? '📐 Hide Measurements'
-                        : '📐 Show Measurements';
-            }
-        );
 
         spinButton.addEventListener(
             'click',
@@ -1033,58 +935,84 @@
             }
         );
 
-        readButton.addEventListener(
-            'click',
+ readButton.addEventListener(
+    'click',
+    () => {
+
+        if (window.speechSynthesis.speaking) {
+
+            window.speechSynthesis.cancel();
+
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+
+            return;
+        }
+
+
+        const lessonText =
+            "Properties: A triangular prism has 5 faces, 9 edges, and 6 vertices. Triangle Base Area: The triangular base is one of the ends of the prism, and its area is part of the total shape. Volume: Volume tells us how much space is inside the triangular prism. Surface Area: Surface area is the total area covering the outside of the prism. What is a triangular prism? A triangular prism is a three-dimensional shape with two matching, parallel triangular bases. Three rectangular faces connect the two triangles. How do we calculate volume? First, calculate the area of one triangular base using one-half times the triangle's base times its height. Then multiply the triangular area by the length of the prism. How do we calculate surface area? A triangular prism has two triangular bases and three rectangular faces. Add the area of both triangles and all three rectangles. Where are triangular prisms used? Triangular prisms appear in architecture, packaging, engineering, and everyday objects.";
+
+
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
+
+
+        speech.lang =
+            'en-US';
+
+        speech.rate =
+            0.65;
+
+        speech.pitch =
+            1;
+
+
+        speech.onstart =
             () => {
-                window.speechSynthesis.cancel();
 
-                const lessonText =
-                    'A triangular prism is a three dimensional shape ' +
-                    'with two matching triangular bases and three ' +
-                    'rectangular faces. It has five faces, nine edges, ' +
-                    'and six vertices. To calculate volume, first find ' +
-                    'the triangular base area using one half times base ' +
-                    'times height. Then multiply the base area by the ' +
-                    'length of the prism.';
+                readButton.textContent =
+                    '⏹️ Stop Reading';
 
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
-
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
-
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
-
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
-
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
-
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
-
-                speech.onend =
-                    stopReadingAnimation;
-
-                speech.onerror =
-                    stopReadingAnimation;
-
-                window.speechSynthesis.speak(
-                    speech
+                readButton.classList.add(
+                    'reading'
                 );
-            }
+
+            };
+
+
+        const stopReading =
+            () => {
+
+                readButton.textContent =
+                    '🔊 Read Lesson';
+
+                readButton.classList.remove(
+                    'reading'
+                );
+
+            };
+
+
+        speech.onend =
+            stopReading;
+
+        speech.onerror =
+            stopReading;
+
+
+        window.speechSynthesis.speak(
+            speech
         );
+
+    }
+);
 
         const completedQuestions =
             new Set();
@@ -1151,7 +1079,7 @@
                                     );
 
                                     localStorage.setItem(
-                                        'grade56_triangularPrismLessonCompleted',
+                                        'grade56_prismLessonCompleted',
                                         'true'
                                     );
                                 }

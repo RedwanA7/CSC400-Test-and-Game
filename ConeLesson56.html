@@ -9,6 +9,7 @@
     >
 
     <title>Cone Lesson - Grades 5-6</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -459,13 +460,6 @@
 
             <div class="controls">
 
-                <button
-                    id="labelsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    🏷️ Show Geometry Labels
-                </button>
 
                 <button
                     id="spinButton"
@@ -525,7 +519,7 @@
                     <ul>
                         <li>The base is a circle.</li>
                         <li>The radius goes from the center of the base to its edge.</li>
-                        <li>The diameter passes across the base through its center.</li>
+                        <li>The diameter passes across the base through its center, making it double the radius.</li>
                         <li>The height is the perpendicular distance from the base to the vertex.</li>
                     </ul>
 
@@ -533,71 +527,11 @@
 
                 <section class="lesson-section">
 
-                    <h2>Volume of a cone</h2>
+                    <h2>Where do we see cones?</h2>
 
                     <p>
-                        The volume tells us how much three-dimensional
-                        space is inside the cone.
+                        A cone looks a little like a party hat or an ice cream cone.
                     </p>
-
-                    <div class="formula-box">
-
-                        <span class="formula">
-                            V = ⅓πr²h
-                        </span>
-
-                        <p>
-                            <strong>r</strong> is the radius of the base and
-                            <strong>h</strong> is the height.
-                        </p>
-
-                    </div>
-
-                    <div class="worked-example">
-
-                        <h3>Worked Example</h3>
-
-                        <p>
-                            A cone has a radius of 3 cm and a height of 8 cm.
-                        </p>
-
-                        <p>
-                            V = ⅓ × π × 3² × 8
-                        </p>
-
-                        <p>
-                            V = ⅓ × π × 9 × 8
-                        </p>
-
-                        <p>
-                            V = 24π cm³
-                        </p>
-
-                        <p>
-                            Approximate volume: <strong>75.4 cm³</strong>
-                        </p>
-
-                    </div>
-
-                </section>
-
-                <section class="lesson-section">
-
-                    <h2>Cone and cylinder comparison</h2>
-
-                    <p>
-                        A cone and a cylinder can have the same circular
-                        base and the same height. When they do, the cone
-                        has exactly one-third of the cylinder’s volume.
-                    </p>
-
-                    <div class="formula-box">
-
-                        <span class="formula">
-                            Cone Volume = ⅓ × Cylinder Volume
-                        </span>
-
-                    </div>
 
                 </section>
 
@@ -607,8 +541,7 @@
 
                     <div class="question-card">
                         <p>
-                            1. A cone has a radius of 4 cm and a height
-                            of 6 cm. Which expression represents its volume?
+                            1. What is the relationship between the radius and diameter of a cone?
                         </p>
 
                         <button
@@ -617,7 +550,7 @@
                             data-group="one"
                             type="button"
                         >
-                            π × 4² × 6
+                            The diameter is half the radius
                         </button>
 
                         <button
@@ -626,7 +559,7 @@
                             data-group="one"
                             type="button"
                         >
-                            ⅓ × π × 4² × 6
+                            The diameter is double the radius
                         </button>
 
                         <button
@@ -635,7 +568,7 @@
                             data-group="one"
                             type="button"
                         >
-                            ⅓ × π × 4 × 6²
+                            The diameter is the same as the radius
                         </button>
 
                         <p
@@ -647,19 +580,8 @@
 
                     <div class="question-card">
                         <p>
-                            2. A cylinder and a cone have the same base
-                            and height. The cylinder’s volume is 90 cm³.
-                            What is the cone’s volume?
+                            2. How many vertices does a cone have?
                         </p>
-
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            data-group="two"
-                            type="button"
-                        >
-                            15 cm³
-                        </button>
 
                         <button
                             class="answer-button"
@@ -667,7 +589,7 @@
                             data-group="two"
                             type="button"
                         >
-                            30 cm³
+                            1 vertex
                         </button>
 
                         <button
@@ -676,7 +598,16 @@
                             data-group="two"
                             type="button"
                         >
-                            270 cm³
+                            2 vertices
+                        </button>
+
+                        <button
+                            class="answer-button"
+                            data-correct="false"
+                            data-group="two"
+                            type="button"
+                        >
+                            0 vertices
                         </button>
 
                         <p
@@ -686,6 +617,24 @@
                         ></p>
                     </div>
 
+                </section>
+
+                <section
+                    id="lessonComplete"
+                    class="lesson-complete"
+                >
+                    <h2>🏆 Excellent work!</h2>
+
+                    <p>
+                        You completed the Cone Lesson.
+                    </p>
+
+                    <a
+                        class="continue-button"
+                        href="Grade56.html"
+                    >
+                        Continue
+                    </a>
                 </section>
 
             </div>
@@ -806,9 +755,6 @@
 
         let autoSpin = false;
 
-        const labelsButton =
-            document.getElementById('labelsButton');
-
         const spinButton =
             document.getElementById('spinButton');
 
@@ -823,23 +769,6 @@
             document.getElementById('radiusLabel')
         ];
 
-        labelsButton.addEventListener('click', () => {
-            const showLabels =
-                !labels[0].classList.contains('visible');
-
-            labels.forEach(label => {
-                label.classList.toggle(
-                    'visible',
-                    showLabels
-                );
-            });
-
-            labelsButton.textContent =
-                showLabels
-                    ? '🙈 Hide Geometry Labels'
-                    : '🏷️ Show Geometry Labels';
-        });
-
         spinButton.addEventListener('click', () => {
             autoSpin = !autoSpin;
 
@@ -849,45 +778,62 @@
                     : '🔄 Auto Spin';
         });
 
-        readButton.addEventListener('click', () => {
+readButton.addEventListener('click', () => {
+        if (window.speechSynthesis.speaking) {
+
             window.speechSynthesis.cancel();
 
-            const lessonText =
-                'A cone is a three dimensional solid with one ' +
-                'circular base, one curved surface, and one vertex. ' +
-                'The radius goes from the center of the circular base ' +
-                'to its edge. The height is the perpendicular distance ' +
-                'from the base to the vertex. The volume of a cone is ' +
-                'one third times pi times the radius squared times the height. ' +
-                'A cone with the same base and height as a cylinder has ' +
-                'one third of the cylinder’s volume.';
+            readButton.textContent =
+                '🔊 Read Lesson';
 
-            const speech =
-                new SpeechSynthesisUtterance(
-                    lessonText
-                );
+            readButton.classList.remove(
+                'reading'
+            );
 
-            speech.lang = 'en-US';
-            speech.rate = 0.65;
-            speech.pitch = 1;
+            return;
+        }
 
-            speech.onstart = () => {
-                readButton.textContent =
-                    '🔈 Reading...';
-            };
 
-            speech.onend = () => {
-                readButton.textContent =
-                    '🔊 Read Lesson';
-            };
+    const lessonText =
 
-            speech.onerror = () => {
-                readButton.textContent =
-                    '🔊 Read Lesson';
-            };
+        "1 Circular Base, 1 Curved Surface, 1 Vertex, 1 Circular Edge. What is a cone? A cone is a three-dimensional solid with one circular base and one curved surface. The curved surface narrows until it reaches a single point, called the vertex. The base is a circle. The radius goes from the center of the base to its edge. The diameter passes across the base through its center, making it double the radius. The height is the perpendicular distance from the base to the vertex. Where do we see cones? A cone looks a little like a party hat or an ice cream cone.";
 
-            window.speechSynthesis.speak(speech);
-        });
+    const speech =
+        new SpeechSynthesisUtterance(
+            lessonText
+        );
+
+    speech.lang = 'en-US';
+    speech.rate = 0.65;
+    speech.pitch = 1;
+
+    speech.onstart = () => {
+        readButton.textContent =
+            '🔈 Reading...';
+    };
+
+    speech.onend = () => {
+        readButton.textContent =
+            '🔊 Read Lesson';
+    };
+
+    speech.onerror = () => {
+        readButton.textContent =
+            '🔊 Read Lesson';
+    };
+
+    window.speechSynthesis.speak(
+        speech
+    );
+});
+
+        const questionGroups = {
+            one: false,
+            two: false
+        };
+
+        const lessonComplete =
+            document.getElementById('lessonComplete');
 
         document
             .querySelectorAll('.answer-button')
@@ -923,10 +869,29 @@
                                 : 'feedbackTwo'
                         );
 
-                    feedback.textContent =
-                        isCorrect
-                            ? '✅ Correct!'
-                            : '❌ Try again and use the cone volume formula.';
+                    if (isCorrect) {
+                        feedback.textContent =
+                            '✅ Correct!';
+
+                        questionGroups[group] = true;
+                    } else {
+                        feedback.textContent =
+                            '❌ Try again!';
+                    }
+
+                    if (
+                        questionGroups.one &&
+                        questionGroups.two
+                    ) {
+                        lessonComplete.classList.add(
+                            'visible'
+                        );
+
+                        localStorage.setItem(
+                            'grade56_coneLessonCompleted',
+                            'true'
+                        );
+                    }
                 });
             });
 

@@ -9,6 +9,7 @@
     >
 
     <title>Sphere Lesson - Grades 5–6</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -461,21 +462,6 @@
             </section>
 
             <div class="controls">
-                <button
-                    id="measurementsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    📐 Show Measurements
-                </button>
-
-                <button
-                    id="spinButton"
-                    class="control-button"
-                    type="button"
-                >
-                    ▶️ Auto Spin
-                </button>
 
                 <button
                     id="readButton"
@@ -510,26 +496,17 @@
                         <h3>Surface Area</h3>
 
                         <p>
-                            The total amount of space covering the
-                            outside of the sphere.
+                            Surface area is the total amount of space
+                            covering the outside of the sphere.
                         </p>
-
-                        <span class="formula">
-                            4πr²
-                        </span>
                     </div>
 
                     <div class="fact-card">
                         <h3>Volume</h3>
 
                         <p>
-                            The amount of three-dimensional space
-                            inside the sphere.
+                            Volume is how much space the sphere fills.
                         </p>
-
-                        <span class="formula">
-                            4⁄3πr³
-                        </span>
                     </div>
                 </section>
 
@@ -540,7 +517,7 @@
                         A sphere is a perfectly round
                         three-dimensional object. Every point on
                         its surface is the same distance from its
-                        center. A sphere has no flat faces, no
+                        center. A sphere has one curved face, no
                         edges, and no vertices.
                     </p>
                 </section>
@@ -562,34 +539,13 @@
 
                     <p>
                         Spherical shapes appear in sports,
-                        science, engineering, and space.
+                        science, engineering, and space. Knowing how spheres work is important in all areas of life!
                     </p>
 
-                    <div class="examples">
-                        <span class="example-chip">
-                            🌎 Earth
-                        </span>
-
-                        <span class="example-chip">
-                            ⚾ Baseball
-                        </span>
-
-                        <span class="example-chip">
-                            🎾 Tennis ball
-                        </span>
-
-                        <span class="example-chip">
-                            🪐 Planets
-                        </span>
-
-                        <span class="example-chip">
-                            ⚛️ Scientific models
-                        </span>
-                    </div>
                 </section>
 
                 <section class="challenge">
-                    <h2>Sphere Challenge</h2>
+                    <h2>Quick Challenge</h2>
 
                     <div
                         class="challenge-question"
@@ -597,8 +553,7 @@
                     >
                         <p>
                             <strong>
-                                1. Which formula calculates the
-                                volume of a sphere?
+                                1. How many faces does a sphere have?
                             </strong>
                         </p>
 
@@ -607,7 +562,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            πr²
+                            0 curved or flat faces
                         </button>
 
                         <button
@@ -615,7 +570,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            4πr²
+                            1 flat face
                         </button>
 
                         <button
@@ -623,7 +578,7 @@
                             data-correct="true"
                             type="button"
                         >
-                            4⁄3πr³
+                            1 curved face
                         </button>
 
                         <button
@@ -631,7 +586,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            2πr
+                            1 flat face and 1 curved face
                         </button>
 
                         <p
@@ -694,33 +649,16 @@
                     >
                         <p>
                             <strong>
-                                3. What happens to the volume when
-                                the radius of a sphere doubles?
+                                3. What is the relationship between diameter and radius?
                             </strong>
                         </p>
-
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            The volume stays the same
-                        </button>
-
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            The volume doubles
-                        </button>
 
                         <button
                             class="answer-button"
                             data-correct="true"
                             type="button"
                         >
-                            The volume becomes eight times larger
+                            The diameter is double the radius
                         </button>
 
                         <button
@@ -728,7 +666,23 @@
                             data-correct="false"
                             type="button"
                         >
-                            The volume becomes smaller
+                            The diameter is half the radius
+                        </button>
+
+                        <button
+                            class="answer-button"
+                            data-correct="false"
+                            type="button"
+                        >
+                            The diameter is three times the radius
+                        </button>
+
+                        <button
+                            class="answer-button"
+                            data-correct="false"
+                            type="button"
+                        >
+                            The diameter equals the radius
                         </button>
 
                         <p
@@ -745,8 +699,7 @@
                     <h2>🏆 Excellent work!</h2>
 
                     <p>
-                        You completed the Grades 5–6 Sphere Lesson
-                        and earned a Geometry Explorer Badge.
+                        You completed the sphere lesson!
                     </p>
 
                     <a
@@ -883,15 +836,6 @@
         scene.add(sideLight);
 
         let autoSpin = false;
-
-        const measurementsButton =
-            document.getElementById(
-                'measurementsButton'
-            );
-
-        const spinButton =
-            document.getElementById('spinButton');
-
         const readButton =
             document.getElementById('readButton');
 
@@ -906,92 +850,65 @@
             document.getElementById('surfaceLabel')
         ];
 
-        measurementsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
 
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
+readButton.addEventListener(
+    'click',
+    () => {
+                if (window.speechSynthesis.speaking) {
 
-                measurementsButton.textContent =
-                    shouldShow
-                        ? '📐 Hide Measurements'
-                        : '📐 Show Measurements';
-            }
+            window.speechSynthesis.cancel();
+
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+
+            return;
+        }
+
+
+const lessonText = 
+    "Radius: The distance from the center of the sphere to any point on its surface. Diameter: The distance across the sphere through its center. The diameter is twice the radius. Surface Area: Surface area is the total amount of space covering the outside of the sphere. Volume: Volume is how much space the sphere fills. What is a sphere? A sphere is a perfectly round three-dimensional object. Every point on its surface is the same distance from its center. A sphere has one curved face, no edges, and no vertices. Radius and diameter: The radius goes from the center of the sphere to its surface. The diameter goes all the way across the sphere through the center. The diameter is always twice the radius. Where are spheres used? Spherical shapes appear in sports, science, engineering, and space. Knowing how spheres work is important in all areas of life!";
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
+
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
+
+        speech.onstart = () => {
+            readButton.textContent =
+                '🔈 Reading...';
+
+            readButton.classList.add(
+                'reading'
+            );
+        };
+
+        const stopReadingAnimation = () => {
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+        };
+
+        speech.onend =
+            stopReadingAnimation;
+
+        speech.onerror =
+            stopReadingAnimation;
+
+        window.speechSynthesis.speak(
+            speech
         );
-
-        spinButton.addEventListener(
-            'click',
-            () => {
-                autoSpin = !autoSpin;
-
-                spinButton.textContent =
-                    autoSpin
-                        ? '⏸️ Stop Spin'
-                        : '▶️ Auto Spin';
-            }
-        );
-
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
-
-                const lessonText =
-                    'A sphere is a perfectly round three dimensional object. ' +
-                    'Every point on its surface is the same distance from its center. ' +
-                    'The radius is the distance from the center to the surface. ' +
-                    'The diameter is twice the radius. ' +
-                    'The surface area formula is four pi r squared. ' +
-                    'The volume formula is four thirds pi r cubed. ' +
-                    'A sphere has no flat faces, no edges, and no vertices.';
-
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
-
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
-
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
-
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
-
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
-
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
-
-                speech.onend =
-                    stopReadingAnimation;
-
-                speech.onerror =
-                    stopReadingAnimation;
-
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
-        );
+    }
+);
 
         const completedQuestions =
             new Set();

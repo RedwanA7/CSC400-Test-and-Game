@@ -9,6 +9,7 @@
     >
 
     <title>Cylinder Lesson - Grades 5–6</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -436,27 +437,6 @@
 
                 <div id="cylinderViewer"></div>
 
-                <span
-                    id="radiusLabel"
-                    class="measurement-label radius-label"
-                >
-                    Radius: r
-                </span>
-
-                <span
-                    id="heightLabel"
-                    class="measurement-label height-label"
-                >
-                    Height: h
-                </span>
-
-                <span
-                    id="baseLabel"
-                    class="measurement-label base-label"
-                >
-                    Circular Base
-                </span>
-
                 <p class="viewer-hint">
                     Drag to rotate • Pinch or scroll to zoom
                 </p>
@@ -465,13 +445,6 @@
 
             <div class="controls">
 
-                <button
-                    id="measurementsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    📐 Show Measurements
-                </button>
 
                 <button
                     id="spinButton"
@@ -518,26 +491,19 @@
                         <h3>Surface Area</h3>
 
                         <p>
-                            Surface area measures the total area covering
-                            the outside of the cylinder.
+                            Surface area is the total area covering
+                            the outside of the cylinder. If you unfolded a cylinder, you would see two circular bases
+                            and one rectangle. 
                         </p>
-
-                        <span class="formula">
-                            SA = 2πr² + 2πrh
-                        </span>
                     </div>
 
                     <div class="fact-card">
                         <h3>Volume</h3>
 
                         <p>
-                            Volume measures the amount of
-                            three-dimensional space inside the cylinder.
+                            Volume tells us how much space is inside
+                            the cylinder.
                         </p>
-
-                        <span class="formula">
-                            V = πr²h
-                        </span>
                     </div>
 
                 </section>
@@ -559,9 +525,8 @@
                     <h2>How do we calculate volume?</h2>
 
                     <p>
-                        First, find the area of the circular base using
-                        πr². Then multiply that area by the cylinder's
-                        height. The complete formula is V = πr²h.
+                        The volume of a cylinder is equal to the area of its circular base multiplied by its height! 
+                        Imagine a cylinder has a base with an area of 2 units and a height of 5 units. Its volume would be 10 units!
                     </p>
 
                 </section>
@@ -571,10 +536,7 @@
                     <h2>How do we calculate surface area?</h2>
 
                     <p>
-                        A cylinder has two circular bases, which together
-                        have an area of 2πr². Its curved surface has an area
-                        of 2πrh. Add them together to get
-                        SA = 2πr² + 2πrh.
+                        You can calculate surface area by adding up the area of each of its faces. In future classes, you will see how to calculate the area of a circle!
                     </p>
 
                 </section>
@@ -584,31 +546,8 @@
                     <h2>Where are cylinders used?</h2>
 
                     <p>
-                        Cylinders are used in packaging, construction,
-                        machines, science, and everyday objects.
+                        Cylinders are used everywhere in your day-to-day life! Soda cans are an example of a cylinder.
                     </p>
-
-                    <div class="examples">
-
-                        <span class="example-chip">
-                            🥫 Soup can
-                        </span>
-
-                        <span class="example-chip">
-                            🥤 Water bottle
-                        </span>
-
-                        <span class="example-chip">
-                            🔋 Battery
-                        </span>
-
-                        <span class="example-chip">
-                            🕯️ Candle
-                        </span>
-
-                        <span class="example-chip">
-                            🧱 Pipe
-                        </span>
 
                     </div>
 
@@ -616,7 +555,7 @@
 
                 <section class="challenge">
 
-                    <h2>Cylinder Challenge</h2>
+                    <h2>Quick Challenge</h2>
 
                     <div
                         class="challenge-question"
@@ -624,25 +563,16 @@
                     >
                         <p>
                             <strong>
-                                1. Which formula calculates the
-                                volume of a cylinder?
+                                1. What does the radius of a cylinder tell us?
                             </strong>
                         </p>
-
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            2πr
-                        </button>
 
                         <button
                             class="answer-button"
                             data-correct="true"
                             type="button"
                         >
-                            πr²h
+                            How wide its circular base is
                         </button>
 
                         <button
@@ -650,7 +580,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            2πr² + 2πrh
+                            How tall the cylinder is
                         </button>
 
                         <button
@@ -658,7 +588,15 @@
                             data-correct="false"
                             type="button"
                         >
-                            r + h
+                            How much space is inside the cylinder 
+                        </button>
+
+                        <button
+                            class="answer-button"
+                            data-correct="false"
+                            type="button"
+                        >
+                            The area of the outside of the cylinder
                         </button>
 
                         <p
@@ -673,9 +611,7 @@
                     >
                         <p>
                             <strong>
-                                2. A cylinder has a radius of 3 units
-                                and a height of 5 units. Which expression
-                                represents its volume?
+                                2. Which of the following is true of a cylinder?
                             </strong>
                         </p>
 
@@ -684,7 +620,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            π × 3 × 5
+                            A cylinder has one circular base and one curved surface.
                         </button>
 
                         <button
@@ -692,7 +628,7 @@
                             data-correct="true"
                             type="button"
                         >
-                            π × 3² × 5
+                            A cylinder has no corners
                         </button>
 
                         <button
@@ -700,7 +636,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            2 × π × 3 × 5
+                            A cylinder has four faces
                         </button>
 
                         <button
@@ -708,7 +644,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            π × 5² × 3
+                            If you unfolded a cylinder, you would see two rectangles and one circle
                         </button>
 
                         <p
@@ -739,18 +675,18 @@
 
                         <button
                             class="answer-button"
-                            data-correct="true"
-                            type="button"
-                        >
-                            The volume doubles
-                        </button>
-
-                        <button
-                            class="answer-button"
                             data-correct="false"
                             type="button"
                         >
                             The volume becomes four times larger
+                        </button>
+
+                        <button
+                            class="answer-button"
+                            data-correct="true"
+                            type="button"
+                        >
+                            The volume doubles
                         </button>
 
                         <button
@@ -776,8 +712,7 @@
                     <h2>🏆 Excellent work!</h2>
 
                     <p>
-                        You completed the Grades 5–6 Cylinder Lesson
-                        and earned a Geometry Explorer Badge.
+                        You completed the Cylinder Lesson!
                     </p>
 
                     <a
@@ -871,23 +806,6 @@
 
         scene.add(cylinder);
 
-        const edgeGeometry =
-            new THREE.EdgesGeometry(
-                cylinderGeometry
-            );
-
-        const edgeMaterial =
-            new THREE.LineBasicMaterial({
-                color: 0x9a3412
-            });
-
-        const cylinderEdges =
-            new THREE.LineSegments(
-                edgeGeometry,
-                edgeMaterial
-            );
-
-        cylinder.add(cylinderEdges);
 
         const floorGeometry =
             new THREE.CircleGeometry(
@@ -954,10 +872,6 @@
 
         let autoSpin = false;
 
-        const measurementsButton =
-            document.getElementById(
-                'measurementsButton'
-            );
 
         const spinButton =
             document.getElementById(
@@ -988,28 +902,6 @@
             )
         ];
 
-        measurementsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
-
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
-
-                measurementsButton.textContent =
-                    shouldShow
-                        ? '📐 Hide Measurements'
-                        : '📐 Show Measurements';
-            }
-        );
-
         spinButton.addEventListener(
             'click',
             () => {
@@ -1022,57 +914,46 @@
             }
         );
 
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
+readButton.addEventListener(
+    'click',
+    () => {
 
-                const lessonText =
-                    'A cylinder is a three dimensional shape with two equal circular bases and one curved surface. ' +
-                    'The radius measures from the center of a circular base to its edge. ' +
-                    'The height measures the distance between the two bases. ' +
-                    'The volume formula is pi r squared h. ' +
-                    'The surface area formula is two pi r squared plus two pi r h.';
+        // If already reading, stop it.
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+            readButton.textContent = '🔊 Read Lesson';
+            readButton.classList.remove('reading');
+            return;
+        }
 
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
+        const lessonText =
+"Properties: A cylinder has two equal circular bases and one curved surface. Measurements: The radius measures from the center of a circular base to its edge. The height measures the distance between the two bases. Surface Area: Surface area is the total area covering the outside of the cylinder. If you unfolded a cylinder, you would see two circular bases and one rectangle. Volume: Volume tells us how much space is inside the cylinder. What is a cylinder? A cylinder is a three-dimensional shape with two equal and parallel circular bases. A curved surface connects the two bases. A cylinder has no vertices. How do we calculate volume? The volume of a cylinder is equal to the area of its circular base multiplied by its height! Imagine a cylinder has a base with an area of 2 units and a height of 5 units. Its volume would be 10 units! How do we calculate surface area? You can calculate surface area by adding up the area of each of its faces. In future classes, you will see how to calculate the area of a circle! Where are cylinders used? Cylinders are used everywhere in your day-to-day life! Soda cans are an example of a cylinder.";
 
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
+        const speech =
+            new SpeechSynthesisUtterance(lessonText);
 
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
 
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
+        speech.onstart = () => {
+            readButton.textContent = '🔈 Stop Reading';
+            readButton.classList.add('reading');
+        };
 
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
+        speech.onend = () => {
+            readButton.textContent = '🔊 Read Lesson';
+            readButton.classList.remove('reading');
+        };
 
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
+        speech.onerror = () => {
+            readButton.textContent = '🔊 Read Lesson';
+            readButton.classList.remove('reading');
+        };
 
-                speech.onend =
-                    stopReadingAnimation;
-
-                speech.onerror =
-                    stopReadingAnimation;
-
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
-        );
-
+        window.speechSynthesis.speak(speech);
+    }
+);
         const completedQuestions =
             new Set();
 

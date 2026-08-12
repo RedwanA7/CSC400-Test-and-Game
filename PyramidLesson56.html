@@ -9,6 +9,7 @@
     >
 
     <title>Pyramid Lesson - Grades 5–6</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -439,9 +440,7 @@
                 <h1>Explore the Square Pyramid</h1>
 
                 <p>
-                    Rotate the pyramid and learn how its base,
-                    height, and slant height are used to calculate
-                    surface area and volume.
+                    Rotate the pyramid to see its edges and vertices!
                 </p>
 
             </header>
@@ -487,14 +486,6 @@
             <div class="controls">
 
                 <button
-                    id="measurementsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    📐 Show Measurements
-                </button>
-
-                <button
                     id="spinButton"
                     class="control-button"
                     type="button"
@@ -529,28 +520,13 @@
 
                     <div class="fact-card">
 
-                        <h3>Measurements</h3>
-
-                        <p>
-                            The base length is represented by b,
-                            the vertical height by h, and the slant
-                            height by ℓ.
-                        </p>
-
-                    </div>
-
-                    <div class="fact-card">
-
                         <h3>Surface Area</h3>
 
                         <p>
-                            Surface area includes the square base
-                            and all four triangular faces.
+                            Surface area is the total space on the
+                            outside of the pyramid. Unfolding a pyramid gives us one square and four triangle faces. To calculate the surface area, you
+                            would add up the area of each of these shapes!
                         </p>
-
-                        <span class="formula">
-                            SA = b² + 2bℓ
-                        </span>
 
                     </div>
 
@@ -559,13 +535,9 @@
                         <h3>Volume</h3>
 
                         <p>
-                            Volume measures the amount of space
-                            inside the pyramid.
+                            Volume tells us how much space is inside
+                            the pyramid.
                         </p>
-
-                        <span class="formula">
-                            V = ⅓b²h
-                        </span>
 
                     </div>
 
@@ -592,35 +564,11 @@
                         The height is the straight vertical distance
                         from the center of the square base to the apex.
                         The slant height is measured along the center
-                        of one triangular face from the base to the apex.
+                        of one triangular face from the base to the apex. The slant height is the height of one of its triangle faces, not the pyramid itself!
                     </p>
 
                 </section>
 
-                <section class="lesson-section">
-
-                    <h2>How do we calculate volume?</h2>
-
-                    <p>
-                        First, calculate the area of the square base
-                        using b². Multiply the base area by the vertical
-                        height, and then divide the result by three.
-                        The formula is V = ⅓b²h.
-                    </p>
-
-                </section>
-
-                <section class="lesson-section">
-
-                    <h2>How do we calculate surface area?</h2>
-
-                    <p>
-                        The square base has an area of b². The four
-                        triangular faces together have an area of 2bℓ.
-                        Add them together to get SA = b² + 2bℓ.
-                    </p>
-
-                </section>
 
                 <section class="lesson-section">
 
@@ -628,38 +576,14 @@
 
                     <p>
                         Pyramid-shaped structures are used in
-                        architecture, design, engineering, and history.
+                        architecture and design. The most famous example are the Egyptian pyramids!
                     </p>
-
-                    <div class="examples">
-
-                        <span class="example-chip">
-                            🏜️ Egyptian pyramid
-                        </span>
-
-                        <span class="example-chip">
-                            🏛️ Glass pyramid
-                        </span>
-
-                        <span class="example-chip">
-                            🏠 Pyramid roof
-                        </span>
-
-                        <span class="example-chip">
-                            ⛺ Pyramid tent
-                        </span>
-
-                        <span class="example-chip">
-                            🎁 Pyramid package
-                        </span>
-
-                    </div>
 
                 </section>
 
                 <section class="challenge">
 
-                    <h2>Pyramid Challenge</h2>
+                    <h2>Quick Challenge</h2>
 
                     <div
                         class="challenge-question"
@@ -668,8 +592,7 @@
 
                         <p>
                             <strong>
-                                1. Which formula calculates the
-                                volume of a square pyramid?
+                                1. Which of these is the slant height?
                             </strong>
                         </p>
 
@@ -678,7 +601,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            b²h
+                            The length from the center of its square base to its apex
                         </button>
 
                         <button
@@ -686,7 +609,7 @@
                             data-correct="true"
                             type="button"
                         >
-                            ⅓b²h
+                            The height of one of its triange faces
                         </button>
 
                         <button
@@ -694,7 +617,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            b + h
+                            The side length of its square base
                         </button>
 
                         <button
@@ -702,7 +625,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            2bℓ
+                            The total surface area
                         </button>
 
                         <p
@@ -719,18 +642,16 @@
 
                         <p>
                             <strong>
-                                2. A square pyramid has a base
-                                length of 6 units and a height of
-                                9 units. What is its volume?
+                                2. How many faces does a square pyramid have?
                             </strong>
                         </p>
 
                         <button
                             class="answer-button"
-                            data-correct="false"
+                            data-correct="true"
                             type="button"
                         >
-                            54 cubic units
+                            5
                         </button>
 
                         <button
@@ -738,7 +659,7 @@
                             data-correct="true"
                             type="button"
                         >
-                            108 cubic units
+                            6
                         </button>
 
                         <button
@@ -746,7 +667,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            162 cubic units
+                            4
                         </button>
 
                         <button
@@ -754,7 +675,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            324 cubic units
+                            3
                         </button>
 
                         <p
@@ -771,9 +692,7 @@
 
                         <p>
                             <strong>
-                                3. What happens to the volume if
-                                the vertical height doubles while
-                                the base stays the same?
+                                3. Why is it called a square pyramid?
                             </strong>
                         </p>
 
@@ -782,7 +701,7 @@
                             data-correct="false"
                             type="button"
                         >
-                            The volume stays the same
+                           It is named after its four faces that meet at a point
                         </button>
 
                         <button
@@ -790,7 +709,7 @@
                             data-correct="true"
                             type="button"
                         >
-                            The volume doubles
+                            It is named after its base
                         </button>
 
                         <button
@@ -798,16 +717,9 @@
                             data-correct="false"
                             type="button"
                         >
-                            The volume becomes four times larger
+                            There is no reason
                         </button>
 
-                        <button
-                            class="answer-button"
-                            data-correct="false"
-                            type="button"
-                        >
-                            The volume is cut in half
-                        </button>
 
                         <p
                             class="feedback"
@@ -826,8 +738,7 @@
                     <h2>🏆 Excellent work!</h2>
 
                     <p>
-                        You completed the Grades 5–6 Pyramid Lesson
-                        and earned a Geometry Explorer Badge.
+                        You completed the Pyramid Lesson.
                     </p>
 
                     <a
@@ -1007,10 +918,6 @@
 
         let autoSpin = false;
 
-        const measurementsButton =
-            document.getElementById(
-                'measurementsButton'
-            );
 
         const spinButton =
             document.getElementById(
@@ -1034,27 +941,6 @@
             document.getElementById('baseLabel')
         ];
 
-        measurementsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
-
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
-
-                measurementsButton.textContent =
-                    shouldShow
-                        ? '📐 Hide Measurements'
-                        : '📐 Show Measurements';
-            }
-        );
 
         spinButton.addEventListener(
             'click',
@@ -1068,59 +954,64 @@
             }
         );
 
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
+readButton.addEventListener(
+    'click',
+    () => {
+                if (window.speechSynthesis.speaking) {
 
-                const lessonText =
-                    'A square pyramid is a three dimensional shape ' +
-                    'with one square base and four triangular faces. ' +
-                    'The triangular faces meet at the apex. ' +
-                    'The vertical height runs from the center of the ' +
-                    'base to the apex. The slant height runs along a ' +
-                    'triangular face. The volume formula is one third ' +
-                    'b squared h. The surface area formula is b squared ' +
-                    'plus two b times the slant height.';
+            window.speechSynthesis.cancel();
 
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
+            readButton.textContent =
+                '🔊 Read Lesson';
 
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
+            readButton.classList.remove(
+                'reading'
+            );
 
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
+            return;
+        }
 
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
+        const lessonText =
+            "Properties: A square pyramid has 5 faces, 8 edges, and 5 vertices. Surface Area: Surface area is the total space on the outside of the pyramid. Unfolding a pyramid gives us one square and four triangle faces. To calculate the surface area, you would add up the area of each of these shapes! Volume: Volume tells us how much space is inside the pyramid. What is a square pyramid? A square pyramid is a three-dimensional shape with one square base and four triangular faces. The triangular faces meet at one point called the apex. Height and slant height: The height is the straight vertical distance from the center of the square base to the apex. The slant height is measured along the center of one triangular face from the base to the apex. The slant height is the height of one of its triangle faces, not the pyramid itself! Where do we see pyramids? Pyramid-shaped structures are used in architecture and design. The most famous example are the Egyptian pyramids!";
 
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
 
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
 
-                speech.onend =
-                    stopReadingAnimation;
+        speech.onstart = () => {
+            readButton.textContent =
+                '🔈 Reading...';
 
-                speech.onerror =
-                    stopReadingAnimation;
+            readButton.classList.add(
+                'reading'
+            );
+        };
 
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
+        const stopReadingAnimation = () => {
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+        };
+
+        speech.onend =
+            stopReadingAnimation;
+
+        speech.onerror =
+            stopReadingAnimation;
+
+        window.speechSynthesis.speak(
+            speech
         );
+    }
+);
 
         const completedQuestions =
             new Set();

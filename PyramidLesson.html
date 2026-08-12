@@ -9,6 +9,7 @@
     >
 
     <title>Pyramid Lesson - Shape Explorer</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -444,14 +445,6 @@
             <div class="controls">
 
                 <button
-                    id="labelsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    🏷️ Show Labels
-                </button>
-
-                <button
                     id="spinButton"
                     class="control-button"
                     type="button"
@@ -520,28 +513,9 @@
 
                     <p>
                         Pyramid shapes can be found in buildings,
-                        decorations, and everyday objects.
+                        decorations, and everyday objects. The egyptian pyramids are a great example of a pyramid in everyday life!
                     </p>
 
-                    <div class="examples">
-
-                        <span class="example-chip">
-                            🏜️ Egyptian pyramid
-                        </span>
-
-                        <span class="example-chip">
-                            ⛺ Pyramid tent
-                        </span>
-
-                        <span class="example-chip">
-                            🏠 Pyramid roof
-                        </span>
-
-                        <span class="example-chip">
-                            🎁 Pyramid box
-                        </span>
-
-                    </div>
 
                 </section>
 
@@ -592,8 +566,7 @@
                     <h2>🎉 Great job!</h2>
 
                     <p>
-                        You learned all about pyramids and
-                        earned a Pyramid Star!
+                        You learned all about pyramids!
                     </p>
 
                     <a
@@ -772,11 +745,6 @@
 
         let autoSpin = false;
 
-        const labelsButton =
-            document.getElementById(
-                'labelsButton'
-            );
-
         const spinButton =
             document.getElementById(
                 'spinButton'
@@ -806,28 +774,6 @@
             )
         ];
 
-        labelsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
-
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
-
-                labelsButton.textContent =
-                    shouldShow
-                        ? '🏷️ Hide Labels'
-                        : '🏷️ Show Labels';
-            }
-        );
-
         spinButton.addEventListener(
             'click',
             () => {
@@ -840,58 +786,64 @@
             }
         );
 
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
+readButton.addEventListener(
+    'click',
+    () => {
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
 
-                const lessonText =
-                    'A square pyramid is a three dimensional shape. ' +
-                    'It has one square base and four triangle faces. ' +
-                    'The triangle faces meet at one point at the top. ' +
-                    'A square pyramid has five flat faces, eight edges, ' +
-                    'and five corners. Examples include an Egyptian pyramid, ' +
-                    'a pyramid tent, and a pyramid shaped roof.';
+            readButton.textContent =
+                '🔊 Read Lesson';
 
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
+            readButton.classList.remove(
+                'reading'
+            );
 
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
+            return;
+        }
 
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
+const lessonText =
+    "5 Flat Faces, 8 Edges, 5 Corners. What is a pyramid? A square pyramid is a three-dimensional shape with one square base and four triangle faces. The triangle faces meet at one point at the top. What makes a pyramid special? A pyramid has a flat base at the bottom. Its triangle faces become narrower until they meet at the top point. Where do we see pyramids? Pyramid shapes can be found in buildings, decorations, and everyday objects. The Egyptian pyramids are a great example of a pyramid in everyday life!";
 
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
 
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
+        speech.volume = 1;
 
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
+        speech.onstart = () => {
+            readButton.textContent =
+                '🔈 Reading...';
 
-                speech.onend =
-                    stopReadingAnimation;
+            readButton.classList.add(
+                'reading'
+            );
+        };
 
-                speech.onerror =
-                    stopReadingAnimation;
+        const stopReadingAnimation = () => {
+            readButton.textContent =
+                '🔊 Read Lesson';
 
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
+            readButton.classList.remove(
+                'reading'
+            );
+        };
+
+        speech.onend =
+            stopReadingAnimation;
+
+        speech.onerror =
+            stopReadingAnimation;
+
+        window.speechSynthesis.speak(
+            speech
         );
-
+    }
+);
         document
             .querySelectorAll(
                 '.answer-button'
@@ -928,7 +880,7 @@
 
                         if (isCorrect) {
                             feedback.textContent =
-                                '✅ Correct! This pyramid has a square base.';
+                                '✅ Correct!';
 
                             lessonComplete.classList.add(
                                 'visible'
@@ -940,7 +892,7 @@
                             );
                         } else {
                             feedback.textContent =
-                                '❌ Try again. Look at the flat shape on the bottom.';
+                                '❌ Try again!';
 
                             lessonComplete.classList.remove(
                                 'visible'

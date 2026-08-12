@@ -9,6 +9,7 @@
     >
 
     <title>Triangular Prism Lesson - Shape Explorer</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -451,14 +452,6 @@
             <div class="controls">
 
                 <button
-                    id="labelsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    🏷️ Show Labels
-                </button>
-
-                <button
                     id="spinButton"
                     class="control-button"
                     type="button"
@@ -528,26 +521,8 @@
                     <p>
                         Triangular prism shapes can be found
                         in buildings, food packages, and
-                        objects we use every day.
+                        objects we use every day, like a camping tent.
                     </p>
-
-                    <div class="examples">
-
-                        <span class="example-chip">
-                            ⛺ Tent
-                        </span>
-
-                        <span class="example-chip">
-                            🧀 Cheese wedge
-                        </span>
-
-                        <span class="example-chip">
-                            🍫 Chocolate package
-                        </span>
-
-                        <span class="example-chip">
-                            🏠 Roof
-                        </span>
 
                     </div>
 
@@ -601,8 +576,7 @@
                     <h2>🎉 Great job!</h2>
 
                     <p>
-                        You learned about triangular prisms
-                        and earned a Prism Star!
+                        You learned about triangular prisms!
                     </p>
 
                     <a
@@ -796,10 +770,6 @@
 
         let autoSpin = false;
 
-        const labelsButton =
-            document.getElementById(
-                'labelsButton'
-            );
 
         const spinButton =
             document.getElementById(
@@ -830,28 +800,6 @@
             )
         ];
 
-        labelsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
-
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
-
-                labelsButton.textContent =
-                    shouldShow
-                        ? '🏷️ Hide Labels'
-                        : '🏷️ Show Labels';
-            }
-        );
-
         spinButton.addEventListener(
             'click',
             () => {
@@ -864,55 +812,64 @@
             }
         );
 
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
+readButton.addEventListener(
+    'click',
+    () => {
+               if (window.speechSynthesis.speaking) {
 
-                const lessonText =
-                    'A triangular prism is a three dimensional shape. ' +
-                    'It has two matching triangle faces and three rectangle faces. ' +
-                    'A triangular prism has five flat faces, nine edges, and six corners. ' +
-                    'Examples include a tent, a cheese wedge, a chocolate package, and a roof.';
+            window.speechSynthesis.cancel();
 
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
+            readButton.textContent =
+                '🔊 Read Lesson';
 
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
+            readButton.classList.remove(
+                'reading'
+            );
 
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
+            return;
+        }
 
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
 
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
+const lessonText =
+    "5 Flat Faces, 9 Edges, 6 Corners. What is a triangular prism? A triangular prism is a three-dimensional shape with two matching triangle faces and three rectangle faces. What makes it special? The two triangle faces are the same size and shape. The three rectangle faces connect one triangle to the other. Where do we see triangular prisms? Triangular prism shapes can be found in buildings, food packages, and objects we use every day, like a camping tent.";
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
 
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
 
-                speech.onend =
-                    stopReadingAnimation;
+        speech.onstart = () => {
+            readButton.textContent =
+                '🔈 Reading...';
 
-                speech.onerror =
-                    stopReadingAnimation;
+            readButton.classList.add(
+                'reading'
+            );
+        };
 
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
+        const stopReadingAnimation = () => {
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+        };
+
+        speech.onend =
+            stopReadingAnimation;
+
+        speech.onerror =
+            stopReadingAnimation;
+
+        window.speechSynthesis.speak(
+            speech
         );
+    }
+);
 
         document
             .querySelectorAll(
@@ -956,10 +913,10 @@
                                 'visible'
                             );
 
-                            localStorage.setItem(
-                                'k4_triangularPrismLessonCompleted',
-                                'true'
-                            );
+localStorage.setItem(
+    'k4_prismLessonCompleted',
+    'true'
+);
                         } else {
                             feedback.textContent =
                                 '❌ Try again. Look at both ends of the prism.';

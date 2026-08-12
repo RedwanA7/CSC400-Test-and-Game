@@ -9,6 +9,7 @@
     >
 
     <title>Cylinder Lesson - Shape Explorer</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -445,13 +446,6 @@
 
             <div class="controls">
 
-                <button
-                    id="labelsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    🏷️ Show Labels
-                </button>
 
                 <button
                     id="spinButton"
@@ -522,26 +516,9 @@
 
                     <p>
                         Cylinders appear in many objects we use
-                        every day.
+                        every day, like a can of soda!
                     </p>
 
-                    <div class="examples">
-
-                        <span class="example-chip">
-                            🥫 Soup can
-                        </span>
-
-                        <span class="example-chip">
-                            🧻 Paper towel roll
-                        </span>
-
-                        <span class="example-chip">
-                            🥤 Drinking cup
-                        </span>
-
-                        <span class="example-chip">
-                            🪫 Battery
-                        </span>
 
                     </div>
 
@@ -594,8 +571,7 @@
                     <h2>🎉 Great job!</h2>
 
                     <p>
-                        You learned all about cylinders and
-                        earned a Cylinder Star!
+                        You learned all about cylinders!
                     </p>
 
                     <a
@@ -692,23 +668,6 @@
 
         scene.add(cylinder);
 
-        const edgeGeometry =
-            new THREE.EdgesGeometry(
-                cylinderGeometry
-            );
-
-        const edgeMaterial =
-            new THREE.LineBasicMaterial({
-                color: 0x9a3412
-            });
-
-        const cylinderEdges =
-            new THREE.LineSegments(
-                edgeGeometry,
-                edgeMaterial
-            );
-
-        cylinder.add(cylinderEdges);
 
         const floorGeometry =
             new THREE.CircleGeometry(
@@ -775,10 +734,6 @@
 
         let autoSpin = false;
 
-        const labelsButton =
-            document.getElementById(
-                'labelsButton'
-            );
 
         const spinButton =
             document.getElementById(
@@ -809,27 +764,6 @@
             )
         ];
 
-        labelsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
-
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
-
-                labelsButton.textContent =
-                    shouldShow
-                        ? '🏷️ Hide Labels'
-                        : '🏷️ Show Labels';
-            }
-        );
 
         spinButton.addEventListener(
             'click',
@@ -843,58 +777,66 @@
             }
         );
 
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
+readButton.addEventListener(
+    'click',
+    () => {
 
-                const lessonText =
-                    'A cylinder is a three dimensional shape. ' +
-                    'It has two equal circular bases and one curved surface. ' +
-                    'The curved surface connects the top circle to the bottom circle. ' +
-                    'A cylinder has no corners. ' +
-                    'Examples include a soup can, a paper towel roll, ' +
-                    'a drinking cup, and a battery.';
+        // If the lesson is already being read, stop it.
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
 
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
+            readButton.textContent =
+                '🔊 Read Lesson';
 
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
+            readButton.classList.remove(
+                'reading'
+            );
 
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
+            return;
+        }
 
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
+        const lessonText =
+            "2 Circular Bases, 1 Curved Surface, 0 Corners. What is a cylinder? A cylinder is a three-dimensional shape with two equal circular bases and one curved surface. What makes a cylinder special? The two circular bases are the same size. The curved surface connects the top circle to the bottom circle. A cylinder has no corners. Where do we see cylinders? Cylinders appear in many objects we use every day, like a can of soda!"
+;
 
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
 
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
 
-                speech.onend =
-                    stopReadingAnimation;
+        speech.onstart = () => {
+            readButton.textContent =
+                '⏹️ Stop Reading';
 
-                speech.onerror =
-                    stopReadingAnimation;
+            readButton.classList.add(
+                'reading'
+            );
+        };
 
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
+        const stopReadingAnimation = () => {
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+        };
+
+        speech.onend =
+            stopReadingAnimation;
+
+        speech.onerror =
+            stopReadingAnimation;
+
+        window.speechSynthesis.speak(
+            speech
         );
-
+    }
+);
         document
             .querySelectorAll(
                 '.answer-button'

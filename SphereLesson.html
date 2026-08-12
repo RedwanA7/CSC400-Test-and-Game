@@ -9,6 +9,7 @@
     >
 
     <title>Sphere Lesson - Shape Explorer</title>
+    <link rel="stylesheet" href="LessonStyle.css">
 
     <script type="importmap">
     {
@@ -424,24 +425,9 @@
                 </p>
             </section>
 
-            <div class="controls">
-                <button
-                    id="labelsButton"
-                    class="control-button"
-                    type="button"
-                >
-                    🏷️ Show Labels
-                </button>
 
                 <button
-                    id="spinButton"
-                    class="control-button"
-                    type="button"
-                >
-                    ▶️ Auto Spin
-                </button>
-
-                <button
+                style="display: block; margin: 0 auto; padding: 10px 20px;"
                     id="readButton"
                     class="control-button secondary"
                     type="button"
@@ -453,8 +439,8 @@
             <div class="lesson-content">
                 <section class="facts-grid">
                     <div class="fact-card">
-                        <span class="fact-number">0</span>
-                        Flat Faces
+                        <span class="fact-number">1</span>
+                        Curved Face
                     </div>
 
                     <div class="fact-card">
@@ -484,26 +470,8 @@
 
                     <p>
                         Spheres can be found in many familiar
-                        objects.
+                        objects, like soccer balls and even planet Earth!
                     </p>
-
-                    <div class="examples">
-                        <span class="example-chip">
-                            ⚽ Soccer ball
-                        </span>
-
-                        <span class="example-chip">
-                            🏀 Basketball
-                        </span>
-
-                        <span class="example-chip">
-                            🌎 Earth
-                        </span>
-
-                        <span class="example-chip">
-                            🫧 Bubble
-                        </span>
-                    </div>
                 </section>
 
                 <section class="challenge">
@@ -550,8 +518,7 @@
                     <h2>🎉 Great job!</h2>
 
                     <p>
-                        You learned all about spheres and
-                        earned a Sphere Star!
+                        You learned all about spheres!
                     </p>
 
                     <a
@@ -689,104 +656,73 @@
 
         let autoSpin = false;
 
-        const labelsButton =
-            document.getElementById('labelsButton');
-
-        const spinButton =
-            document.getElementById('spinButton');
-
         const readButton =
             document.getElementById('readButton');
 
         const lessonComplete =
             document.getElementById('lessonComplete');
 
-        const labels = [
-            document.getElementById('surfaceLabel'),
-            document.getElementById('noCornersLabel')
-        ];
 
-        labelsButton.addEventListener(
-            'click',
-            () => {
-                const shouldShow =
-                    !labels[0].classList.contains(
-                        'visible'
-                    );
 
-                labels.forEach(label => {
-                    label.classList.toggle(
-                        'visible',
-                        shouldShow
-                    );
-                });
+readButton.addEventListener(
+    'click',
+    () => {
+                if (window.speechSynthesis.speaking) {
 
-                labelsButton.textContent =
-                    shouldShow
-                        ? '🏷️ Hide Labels'
-                        : '🏷️ Show Labels';
-            }
+            window.speechSynthesis.cancel();
+
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+
+            return;
+        }
+
+
+        const lessonText =
+            "1 Curved Face, 0 Edges, 0 Corners. What is a sphere? A sphere is a perfectly round three-dimensional shape. It has no flat faces, no edges, and no corners. A sphere can roll in every direction. Where do we see spheres? Spheres can be found in many familiar objects, like soccer balls and even planet Earth!";
+
+        const speech =
+            new SpeechSynthesisUtterance(
+                lessonText
+            );
+
+        speech.lang = 'en-US';
+        speech.rate = 0.65;
+        speech.pitch = 1;
+
+        speech.onstart = () => {
+            readButton.textContent =
+                '🔈 Reading...';
+
+            readButton.classList.add(
+                'reading'
+            );
+        };
+
+        const stopReadingAnimation = () => {
+            readButton.textContent =
+                '🔊 Read Lesson';
+
+            readButton.classList.remove(
+                'reading'
+            );
+        };
+
+        speech.onend =
+            stopReadingAnimation;
+
+        speech.onerror =
+            stopReadingAnimation;
+
+        window.speechSynthesis.speak(
+            speech
         );
-
-        spinButton.addEventListener(
-            'click',
-            () => {
-                autoSpin = !autoSpin;
-
-                spinButton.textContent =
-                    autoSpin
-                        ? '⏸️ Stop Spin'
-                        : '▶️ Auto Spin';
-            }
-        );
-
-        readButton.addEventListener(
-            'click',
-            () => {
-                window.speechSynthesis.cancel();
-
-                const lessonText =
-                    'A sphere is a round three dimensional shape. ' +
-                    'It has no flat faces, no edges, and no corners. ' +
-                    'A sphere can roll in every direction. ' +
-                    'Examples include a soccer ball, a basketball, ' +
-                    'the Earth, and a bubble.';
-
-                const speech =
-                    new SpeechSynthesisUtterance(
-                        lessonText
-                    );
-
-                speech.lang = 'en-US';
-                speech.rate = 0.65;
-                speech.pitch = 1;
-
-                speech.onstart = () => {
-                    readButton.textContent =
-                        '🔈 Reading...';
-
-                    readButton.classList.add(
-                        'reading'
-                    );
-                };
-
-                const stopReadingAnimation = () => {
-                    readButton.textContent =
-                        '🔊 Read Lesson';
-
-                    readButton.classList.remove(
-                        'reading'
-                    );
-                };
-
-                speech.onend = stopReadingAnimation;
-                speech.onerror = stopReadingAnimation;
-
-                window.speechSynthesis.speak(
-                    speech
-                );
-            }
-        );
+    }
+);
 
         document
             .querySelectorAll('.answer-button')
